@@ -1,0 +1,28 @@
+target/
+!target/rerun.txt.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# generated artefacts
+*.log
+logs/
+screenshots/
+allure-results/
+allure-report/
+.allure/
+
+# LOCAL CREDENTIALS - never committed.
+# A leaked credential in a bank repository is a security incident with a paper
+# trail, not a code-review comment.
+local.properties
+*-secrets.properties
+.env
+
+# macOS
+.DS_Store

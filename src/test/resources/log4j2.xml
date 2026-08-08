@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The PATTERN is the important configuration here, not the appenders.
+
+  %t (thread) and %X{correlationId} / %X{scenario} (MDC, set in the @Before hook)
+  are what make a 10-thread parallel log readable. Without them the log is an
+  interleaved mess of three scenarios and is therefore useless - which is the
+  same as having no log at all.
+-->
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="PATTERN">%d{HH:mm:ss.SSS} %-5level [%t] [%X{correlationId}] [%X{scenario}] %logger{1} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${PATTERN}"/>
+        </Console>
+
+        <RollingFile name="File"
+                     fileName="target/logs/automation.log"
+                     filePattern="target/logs/automation-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${PATTERN}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+                <TimeBasedTriggeringPolicy/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="com.photon.webautomation" level="INFO" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+
+        <!-- Selenium and HTTP client chatter drowns the useful lines. -->
+        <Logger name="org.openqa.selenium" level="WARN"/>
+        <Logger name="org.apache.http"     level="WARN"/>
+        <Logger name="io.netty"            level="WARN"/>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>

@@ -1,0 +1,20 @@
+[
+  {
+    "role": "standard",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "description": "Normal shopper - the happy path account"
+  },
+  {
+    "role": "locked",
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "description": "Account disabled by the store admin"
+  },
+  {
+    "role": "problem",
+    "username": "problem_user",
+    "password": "secret_sauce",
+    "description": "Account that renders broken images - used for visual checks"
+  }
+]
