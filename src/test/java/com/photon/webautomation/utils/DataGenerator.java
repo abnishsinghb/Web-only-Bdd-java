@@ -22,7 +22,7 @@ public final class DataGenerator {
     }
 
     private static String unique() {
-        return Thread.currentThread().threadId() + "" + System.currentTimeMillis() % 100000
+        return Thread.currentThread().getId() + "" + System.currentTimeMillis() % 100000
                 + SEQ.incrementAndGet();
     }
 

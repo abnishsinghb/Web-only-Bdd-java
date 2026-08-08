@@ -31,6 +31,10 @@ import java.util.function.Function;
  */
 public class WaitUtils {
 
+    // NOTE: this helper is called explicitWait(), NOT wait().
+    // A no-arg wait() would clash with java.lang.Object.wait(), which is FINAL,
+    // so it does not compile. Same trap applies to notify() and notifyAll().
+
     private final WebDriver driver;
     private final FrameworkConfig cfg = ConfigManager.config();
 
@@ -38,45 +42,45 @@ public class WaitUtils {
         this.driver = driver;
     }
 
-    private WebDriverWait wait() {
+    private WebDriverWait explicitWait() {
         return new WebDriverWait(driver, Duration.ofSeconds(cfg.explicitTimeout()));
     }
 
-    private WebDriverWait wait(int seconds) {
+    private WebDriverWait explicitWait(int seconds) {
         return new WebDriverWait(driver, Duration.ofSeconds(seconds));
     }
 
     public WebElement visible(WebElement element) {
-        return wait().until(ExpectedConditions.visibilityOf(element));
+        return explicitWait().until(ExpectedConditions.visibilityOf(element));
     }
 
     public WebElement visible(By locator) {
-        return wait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+        return explicitWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
     public WebElement clickable(WebElement element) {
-        return wait().until(ExpectedConditions.elementToBeClickable(element));
+        return explicitWait().until(ExpectedConditions.elementToBeClickable(element));
     }
 
     public List<WebElement> allVisible(By locator) {
-        return wait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+        return explicitWait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
     public boolean invisible(By locator) {
-        return wait().until(ExpectedConditions.invisibilityOfElementLocated(locator));
+        return explicitWait().until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
     public boolean textToBe(By locator, String text) {
-        return wait().until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
+        return explicitWait().until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
     }
 
     public boolean urlContains(String fragment) {
-        return wait().until(ExpectedConditions.urlContains(fragment));
+        return explicitWait().until(ExpectedConditions.urlContains(fragment));
     }
 
     /** Waits for the document to finish loading - useful after a full page navigation. */
     public void pageLoaded() {
-        wait(cfg.pageLoadTimeout()).until((ExpectedCondition<Boolean>) d ->
+        explicitWait(cfg.pageLoadTimeout()).until((ExpectedCondition<Boolean>) d ->
                 "complete".equals(((org.openqa.selenium.JavascriptExecutor) d)
                         .executeScript("return document.readyState")));
     }
