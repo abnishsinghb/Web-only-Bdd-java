@@ -34,6 +34,10 @@ public class ProductSteps {
     public void addsItem(String product) {
         ctx.pages().productsPage().addToCart(product);
         ctx.set(ContextKey.LAST_PRODUCT_NAME, product);
+        // also record the count: the @After cleanup hook keys off CART_ITEM_COUNT,
+        // so without this a checkout scenario that fails mid-flow leaves its items
+        // in the cart and pollutes the next run against the same account
+        ctx.set(ContextKey.CART_ITEM_COUNT, 1);
     }
 
     @When("the shopper sorts the catalogue by {string}")
